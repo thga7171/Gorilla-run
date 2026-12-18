@@ -1,0 +1,4 @@
+[gd_resource type="OpenXRActionMap" format=3]
+
+[resource]
+action_sets = Array[Dictionary]([])
