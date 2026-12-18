@@ -32,6 +32,8 @@ jobs:
           unzip -q /tmp/templates.tpz -d /tmp/godot-templates
           cp /tmp/godot-templates/templates/android_debug.apk "$HOME/.local/share/godot/export_templates/4.3.stable/"
           cp /tmp/godot-templates/templates/android_release.apk "$HOME/.local/share/godot/export_templates/4.3.stable/"
+          cp /tmp/godot-templates/templates/android_source.zip "$HOME/.local/share/godot/export_templates/4.3.stable/"
+          test -s "$HOME/.local/share/godot/export_templates/4.3.stable/android_source.zip"
           mkdir -p "$HOME/.config/godot"
           cat > "$HOME/.config/godot/editor_settings-4.tres" <<EOF
           [gd_resource type="EditorSettings" format=3]
@@ -47,6 +49,7 @@ jobs:
         run: |
           mkdir -p build
           godot --headless --path . --export-release "Android" build/GorrilaRun-Quest.apk
+          test -s build/GorrilaRun-Quest.apk
 
       - name: Upload Quest APK
         uses: actions/upload-artifact@v4
