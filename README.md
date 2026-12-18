@@ -3,7 +3,7 @@
 An original arm-swing VR playground prototype for Meta Quest 3S.
 
 ## Engine
-Built with **Godot 4.3.3 and OpenXR**. This project does not use Unity.
+Built with **Godot 4.3 and OpenXR**. This project does not use Unity.
 
 ## Build an Android APK
 1. Open the **Actions** tab.
