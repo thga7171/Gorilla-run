@@ -1,0 +1,33 @@
+name: Build Gorrila Run for Meta Quest
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-quest:
+    name: Build Android ARM64 APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build with Unity
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+        with:
+          projectPath: .
+          unityVersion: 2022.3.62f1
+          targetPlatform: Android
+          buildMethod: BuildSetup.BuildQuest
+          androidAppBundle: false
+          allowDirtyBuild: true
+
+      - name: Upload Quest APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: GorrilaRun-Quest-APK
+          path: Build/GorrilaRun-Quest.apk
+          if-no-files-found: error
