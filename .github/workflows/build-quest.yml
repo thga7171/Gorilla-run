@@ -1,4 +1,4 @@
-name: Build Gorrila Run for Meta Quest
+name: Build Gorrila Run (Godot - no Unity)
 
 on:
   workflow_dispatch:
@@ -7,27 +7,24 @@ on:
 
 jobs:
   build-quest:
-    name: Build Android ARM64 APK
     runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.3.3
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Build with Unity
-        uses: game-ci/unity-builder@v4
-        env:
-          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
-        with:
-          projectPath: .
-          unityVersion: 2022.3.62f1
-          targetPlatform: Android
-          buildMethod: BuildSetup.BuildQuest
-          androidAppBundle: false
-          allowDirtyBuild: true
+      - name: Import project
+        run: godot --headless --editor --path . --quit
+
+      - name: Export Quest APK
+        run: |
+          mkdir -p build
+          godot --headless --path . --export-release "Android" build/GorrilaRun-Quest.apk
 
       - name: Upload Quest APK
         uses: actions/upload-artifact@v4
         with:
           name: GorrilaRun-Quest-APK
-          path: Build/GorrilaRun-Quest.apk
+          path: build/GorrilaRun-Quest.apk
           if-no-files-found: error
