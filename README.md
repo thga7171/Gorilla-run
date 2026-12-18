@@ -1,30 +1,20 @@
 # Gorrila Run
 
-An original, Gorilla Tag-inspired VR movement game for Meta Quest 3S.
+An original arm-swing VR playground prototype for Meta Quest 3S.
 
-## Planned starter features
-- First-person VR camera and tracked left/right hands
-- Arm-swing locomotion with hand push-off against the world
-- Jumping and climbing-style movement
-- A simple practice arena with platforms
-- A foundation for adding multiplayer, cosmetics, and tag modes later
+## Engine
+Built with **Godot 4.3.3 and OpenXR**. This project does not use Unity.
 
-## Project
-This is a Unity project targeting Android/Meta Quest. The starter scene is generated automatically by the editor build script.
+## Build an Android APK
+1. Open the **Actions** tab.
+2. Choose **Build Gorrila Run (Godot - no Unity)**.
+3. Tap **Run workflow**.
+4. When the run succeeds, open it and download **GorrilaRun-Quest-APK** under Artifacts.
 
-- Unity: 2022.3 LTS
-- XR: Unity OpenXR
-- Build target: Android (ARM64)
+## Current prototype
+- OpenXR headset and controller tracking
+- Basic arm-swing movement prototype
+- Simple practice arena
+- Android ARM64 export preset
 
-## Build
-The GitHub Actions workflow is in `.github/workflows/build-quest.yml`. It needs a valid Unity Personal or Pro license supplied as the repository secret `UNITY_LICENSE`. Without that secret, GitHub cannot run the Unity Editor build.
-
-The first build is a development APK. It is not a finished multiplayer game yet; this repository is the playable foundation to build on.
-
-## Controls
-- Move by pushing your tracked hands against surfaces.
-- Pull your hands down/back to push yourself forward/up.
-- Use both hands to climb and launch yourself.
-
-## Note
-This is an original project and is not affiliated with or a copy of Gorilla Tag.
+This is an early prototype, not a finished Gorilla Tag clone. The APK must still be tested on a real Quest 3S. Multiplayer, polished collision-based locomotion, cosmetics, sound, and a full map are not included yet.
