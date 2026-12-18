@@ -45,6 +45,9 @@ jobs:
       - name: Import project
         run: godot --headless --editor --path . --quit
 
+      - name: Install project Android build template
+        run: godot --headless --editor --path . --install-android-build-template
+
       - name: Export Quest APK
         run: |
           mkdir -p build
